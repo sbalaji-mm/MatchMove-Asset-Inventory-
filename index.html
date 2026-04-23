@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AssetHub — Matchmove Payments</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f8f7f4;--surface:#fff;--surface2:#f1efe8;--surface3:#e8e6e0;
+  --border:rgba(0,0,0,0.09);--border2:rgba(0,0,0,0.16);
+  --text:#1a1a1a;--text2:#555;--text3:#888;
+  --blue:#185fa5;--blue-bg:#e6f1fb;--blue-light:#b5d4f4;
+  --green:#3b6d11;--green-bg:#eaf3de;
+  --amber:#854f0b;--amber-bg:#faeeda;
+  --red:#a32d2d;--red-bg:#fcebeb;
+  --teal:#0f6e56;--teal-bg:#e1f5ee;
+  --purple:#534ab7;--purple-bg:#eeedfe;
+  --radius:10px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1c1c1a;--surface:#2c2c2a;--surface2:#3a3a38;--surface3:#444441;
+    --border:rgba(255,255,255,0.09);--border2:rgba(255,255,255,0.18);
+    --text:#f0eeea;--text2:#b4b2a9;--text3:#888780;
+    --blue:#85b7eb;--blue-bg:#042c53;--blue-light:#0c447c;
+    --green:#97c459;--green-bg:#173404;
+    --amber:#ef9f27;--amber-bg:#412402;
+    --red:#f09595;--red-bg:#501313;
+    --teal:#5dcaa5;--teal-bg:#04342c;
+    --purple:#afa9ec;--purple-bg:#26215c;
+  }
+}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;font-size:14px;min-height:100vh}
+.app{display:flex;flex-direction:column;min-height:100vh}
+
+/* HEADER */
+.header{background:var(--surface);border-bottom:0.5px solid var(--border2);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;flex-shrink:0}
+.logo-icon{width:30px;height:30px;background:var(--blue);border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700}
+.nav{display:flex;gap:2px;flex-wrap:wrap}
+.nav-btn{padding:5px 13px;border:none;background:transparent;border-radius:6px;cursor:pointer;font-size:13px;color:var(--text2);transition:all .15s;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.nav-btn:hover{background:var(--surface2);color:var(--text)}
+.nav-btn.active{background:var(--blue-bg);color:var(--blue);font-weight:500}
+.user-pill{display:flex;align-items:center;gap:8px;padding:4px 12px;border:0.5px solid var(--border2);border-radius:20px;font-size:12px;cursor:pointer;background:var(--surface);flex-shrink:0}
+.avatar{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.av-admin{background:var(--blue-bg);color:var(--blue)}
+.av-public{background:var(--green-bg);color:var(--green)}
+
+/* CONTENT */
+.content{flex:1;padding:24px;max-width:1400px;width:100%;margin:0 auto}
+.page-title{font-size:22px;font-weight:500;margin-bottom:4px}
+.page-sub{color:var(--text3);font-size:13px;margin-bottom:20px}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:22px}
+.stat-card{background:var(--surface2);border-radius:var(--radius);padding:14px 16px}
+.stat-label{font-size:12px;color:var(--text3);margin-bottom:4px}
+.stat-val{font-size:22px;font-weight:500}
+
+/* CARDS */
+.card{background:var(--surface);border:0.5px solid var(--border2);border-radius:var(--radius);overflow:hidden;margin-bottom:20px}
+.card-head{padding:13px 18px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.card-title{font-weight:500;font-size:15px}
+.card-body{padding:18px}
+
+/* INPUTS */
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],select,textarea{
+  background:var(--surface);border:0.5px solid var(--border2);border-radius:7px;padding:7px 11px;font-size:13px;color:var(--text);width:100%;outline:none;transition:border .15s;font-family:inherit
+}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(24,95,165,0.12)}
+textarea{min-height:80px;resize:vertical}
+
+/* BUTTONS */
+.btn{padding:7px 16px;border-radius:7px;border:0.5px solid var(--border2);background:var(--surface);color:var(--text);cursor:pointer;font-size:13px;font-weight:500;transition:all .15s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:var(--surface2)}
+.btn-primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-primary:hover{opacity:.88}
+.btn-danger{background:var(--red-bg);color:var(--red);border-color:transparent}
+.btn-success{background:var(--green-bg);color:var(--green);border-color:transparent}
+.btn-amber{background:var(--amber-bg);color:var(--amber);border-color:transparent}
+.btn-sm{padding:4px 10px;font-size:12px;border-radius:5px}
+.btn-xs{padding:2px 8px;font-size:11px;border-radius:4px}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:8px 12px;font-weight:500;color:var(--text2);border-bottom:0.5px solid var(--border);background:var(--surface2);font-size:12px}
+td{padding:9px 12px;border-bottom:0.5px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surface2)}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:500;white-space:nowrap}
+.badge-blue{background:var(--blue-bg);color:var(--blue)}
+.badge-green{background:var(--green-bg);color:var(--green)}
+.badge-amber{background:var(--amber-bg);color:var(--amber)}
+.badge-red{background:var(--red-bg);color:var(--red)}
+.badge-teal{background:var(--teal-bg);color:var(--teal)}
+.badge-purple{background:var(--purple-bg);color:var(--purple)}
+.badge-gray{background:var(--surface2);color:var(--text2)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:var(--surface);border-radius:14px;border:0.5px solid var(--border2);width:100%;max-width:640px;max-height:92vh;overflow-y:auto}
+.modal-head{padding:18px 20px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--surface);z-index:1}
+.modal-body{padding:20px}
+.modal-foot{padding:14px 20px;border-top:0.5px solid var(--border);display:flex;justify-content:flex-end;gap:10px}
+.close-btn{background:none;border:none;cursor:pointer;color:var(--text3);font-size:20px;line-height:1;padding:2px 6px}
+
+/* FORM */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.full{grid-column:1/-1}
+label{font-size:12px;font-weight:500;color:var(--text2)}
+.pass-hint{font-size:10px;color:var(--text3);margin-top:2px}
+
+/* MISC */
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.section-head{font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px}
+.section-head:first-child{margin-top:0}
+.info-row{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:0.5px solid var(--border)}
+.info-row:last-child{border-bottom:none}
+.info-label{font-size:12px;color:var(--text3);width:145px;flex-shrink:0;padding-top:1px}
+.info-val{font-size:13px;font-weight:500;flex:1}
+.progress-bar{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;margin-top:4px}
+.progress-fill{height:100%;border-radius:3px;transition:width .3s}
+.notif-dot{width:8px;height:8px;border-radius:50%;background:#e24b4a;display:inline-block;margin-left:4px;vertical-align:middle}
+.empty-state{text-align:center;padding:40px;color:var(--text3);font-size:13px}
+.empty-icon{font-size:32px;margin-bottom:8px}
+.tab-bar{display:flex;gap:4px;border-bottom:0.5px solid var(--border);margin-bottom:16px}
+.tab{padding:8px 16px;border:none;background:none;cursor:pointer;color:var(--text3);font-size:13px;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.alert{padding:12px 16px;border-radius:8px;font-size:13px;margin-bottom:16px;display:flex;align-items:flex-start;gap:10px;line-height:1.5}
+.alert-info{background:var(--blue-bg);color:var(--blue)}
+.alert-success{background:var(--green-bg);color:var(--green)}
+.alert-warning{background:var(--amber-bg);color:var(--amber)}
+.alert-red{background:var(--red-bg);color:var(--red)}
+.action-btns{display:flex;gap:6px;flex-wrap:wrap}
+.email-preview{background:var(--surface2);border-radius:8px;padding:14px;font-size:12px;font-family:monospace;margin-top:12px;border-left:3px solid var(--blue);white-space:pre-wrap;line-height:1.6;color:var(--text2)}
+.req-card{background:var(--surface);border:0.5px solid var(--border2);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.warranty-ok{color:var(--green)}
+.warranty-expiring{color:var(--amber)}
+.warranty-expired{color:var(--red)}
+.search-input{width:220px;flex-shrink:0}
+.select-filter{width:140px;flex-shrink:0}
+code{font-size:11px;background:var(--surface2);padding:2px 6px;border-radius:4px;font-family:monospace}
+
+/* SETTINGS TOGGLES */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:0.5px solid var(--border)}
+.toggle-row:last-child{border-bottom:none}
+.toggle-info{flex:1}
+.toggle-info strong{font-size:13px;display:block;margin-bottom:2px}
+.toggle-info span{font-size:11px;color:var(--text3)}
+.toggle{width:38px;height:21px;border-radius:11px;background:var(--surface3);cursor:pointer;position:relative;transition:background .2s;flex-shrink:0;border:none}
+.toggle.on{background:var(--blue)}
+.toggle::after{content:'';position:absolute;width:15px;height:15px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .2s}
+.toggle.on::after{transform:translateX(17px)}
+.email-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;background:var(--blue-bg);color:var(--blue);border-radius:20px;font-size:11px;margin:2px}
+.email-chip button{background:none;border:none;cursor:pointer;color:var(--blue);font-size:14px;line-height:1;padding:0;margin-left:2px}
+.settings-section{border:0.5px solid var(--border2);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.settings-section-title{font-size:13px;font-weight:500;margin-bottom:12px}
+
+/* LOGIN */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:20px}
+.login-box{background:var(--surface);border:0.5px solid var(--border2);border-radius:16px;padding:36px;width:100%;max-width:400px}
+.login-logo{display:flex;align-items:center;gap:10px;margin-bottom:28px;justify-content:center}
+.login-title{font-size:20px;font-weight:500;margin-bottom:4px;text-align:center}
+.login-sub{font-size:12px;color:var(--text3);text-align:center;margin-bottom:24px}
+.role-tabs{display:grid;grid-template-columns:1fr 1fr;border:0.5px solid var(--border2);border-radius:8px;overflow:hidden;margin-bottom:20px}
+.role-tab{padding:9px;text-align:center;cursor:pointer;font-size:13px;font-weight:500;border:none;background:transparent;color:var(--text2);transition:all .15s}
+.role-tab.active{background:var(--blue);color:#fff}
+
+/* PUBLIC PORTAL */
+.public-wrap{min-height:100vh;background:var(--bg)}
+.public-header{background:var(--surface);border-bottom:0.5px solid var(--border2);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.public-content{max-width:720px;margin:0 auto;padding:32px 20px}
+
+/* TOAST */
+.toast{position:fixed;top:16px;right:16px;z-index:999;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:500;max-width:360px;line-height:1.4;box-shadow:0 4px 20px rgba(0,0,0,.12)}
+.toast-success{background:var(--green-bg);color:var(--green);border:0.5px solid var(--green)}
+.toast-error{background:var(--red-bg);color:var(--red);border:0.5px solid var(--red)}
+.toast-info{background:var(--blue-bg);color:var(--blue);border:0.5px solid var(--blue)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// ════════════════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════════════════
+const S = {
+  view: 'login', // login | admin | public
+  loginRole: 'admin',
+  loginEmail: '', loginPass: '', loginErr: '',
+  page: 'dashboard',
+  currentUser: null,
+  toast: null,
+  modal: null,
+  editAsset: null,
+  viewAsset: null,
+  viewRequest: null,
+  formData: {},
+  assetSearch: '', assetFilter: 'All',
+  reqTab: 'all', reqFilter: 'All',
+  newAdminEmail: '',
+
+  emailSettings: {
+    smtpHost: 'smtp.gmail.com',
+    smtpPort: '587',
+    smtpUser: 'it@matchmove.com',
+    smtpPass: 'lhan grgj bijg yewv',
+    fromName: 'AssetHub — Matchmove IT',
+    fromEmail: 'it@matchmove.com',
+    adminEmails: ['it@matchmove.com'],
+    web3formsKey: '',
+    smtpjsToken: '',  // optional smtpjs.com SecureToken (bypasses sending credentials in browser)
+    notifyOnNew: true,
+    notifyOnApprove: true,
+    notifyOnReject: true,
+    notifyEmployeeOnAction: true,
+    dailyDigest: false,
+    digestTime: '08:00',
+    ccRequester: true,
+    depRate: 25,
+    warAlertDays: 90,
+  },
+
+  adminAccounts: [
+    {email:'it@matchmove.com', name:'IT Manager', role:'IT Admin', pass:'it123'},
+  ],
+
+  assets: [
+    {id:'A001',empName:'Andrew Garcia',empEmail:'andrew.garcia@matchmove.com',location:'Philippines',assetType:'Macbook',model:'MacBook Pro M4',serial:'F2YG9W05P9',purchaseDate:'2024-04-01',purchaseValue:120000,warrantyYears:1,status:'Active'},
+    {id:'A002',empName:'Francis',empEmail:'francis@matchmove.com',location:'Philippines',assetType:'Macbook',model:'MacBook Pro',serial:'LF4D4QVPWW',purchaseDate:'2024-04-01',purchaseValue:120000,warrantyYears:1,status:'Active'},
+    {id:'A003',empName:'Joffel Alcantara',empEmail:'joffel.alcantara@matchmove.com',location:'Philippines',assetType:'Laptop',model:'ThinkPad T14 Gen 2 (Type 20W1)',serial:'PF3E7RWH',purchaseDate:'2022-04-01',purchaseValue:80000,warrantyYears:3,status:'Active'},
+    {id:'A004',empName:'Rio Valena',empEmail:'rio.valena@matchmove.com',location:'Philippines',assetType:'Laptop',model:'ThinkPad E14 Gen 6 (Type 21M7)',serial:'PF55Z1EJ',purchaseDate:'2022-04-01',purchaseValue:80000,warrantyYears:3,status:'Active'},
+    {id:'A005',empName:'Melissa Quiocho',empEmail:'melissa.quiocho@matchmove.com',location:'Philippines',assetType:'Laptop',model:'ThinkPad E14 Gen 6 (Type 21M7)',serial:'PF55SQAA',purchaseDate:'2022-04-01',purchaseValue:80000,warrantyYears:3,status:'Active'},
+    {id:'A006',empName:'Naperi Jr. Alberto Isaac',empEmail:'alberto.naperijr@matchmove.com',location:'Philippines',assetType:'Macbook',model:'MacBook Pro',serial:'C02GM02SQ05P',purchaseDate:'2020-04-01',purchaseValue:100000,warrantyYears:5,status:'Active'},
+    {id:'A007',empName:'Glenda Hababag',empEmail:'glenda.hababag@matchmove.com',location:'Philippines',assetType:'Macbook',model:'MacBook Air',serial:'FVFG63PMQ6LD',purchaseDate:'2020-04-01',purchaseValue:90000,warrantyYears:5,status:'Active'},
+    {id:'A008',empName:'Gian Cananes',empEmail:'gian.cananes@matchmove.com',location:'Philippines',assetType:'Macbook',model:'MacBook Pro (13-inch, M1, 2020)',serial:'C02H40DSQ05P',purchaseDate:'2019-04-01',purchaseValue:95000,warrantyYears:6,status:'Active'},
+    {id:'A009',empName:'Louie Miranda',empEmail:'louie@matchmove.com',location:'Philippines',assetType:'Macbook',model:'MacBook Pro',serial:'C02HC2PWQ05P',purchaseDate:'2019-04-01',purchaseValue:95000,warrantyYears:6,status:'Active'},
+    {id:'A010',empName:'Venus Carteciano',empEmail:'venus.carteciano@matchmove.com',location:'Philippines',assetType:'Macbook',model:'MacBook Pro (13-inch, M1, 2020)',serial:'C02H608PQ05P',purchaseDate:'2019-04-01',purchaseValue:95000,warrantyYears:6,status:'Active'},
+    {id:'A011',empName:'Irish Tanilon',empEmail:'irish.tanilon@matchmove.com',location:'Philippines',assetType:'Macbook',model:'MacBook Pro (13-inch, M1, 2020)',serial:'C02H608NQ05P',purchaseDate:'2019-04-01',purchaseValue:95000,warrantyYears:6,status:'Active'},
+    {id:'A012',empName:'Sonny Ramos',empEmail:'sonny.ramos@matchmove.com',location:'Philippines',assetType:'Macbook',model:'MacBook Pro (13-inch, M1, 2020)',serial:'C02GVF81Q05F',purchaseDate:'2019-04-01',purchaseValue:95000,warrantyYears:6,status:'Active'},
+    {id:'A013',empName:'Rio Valena',empEmail:'rio.valena@matchmove.com',location:'Philippines',assetType:'Laptop',model:'Dell Latitude 7420',serial:'C84X2M3',purchaseDate:'2021-04-01',purchaseValue:75000,warrantyYears:4,status:'Active'},
+    {id:'A014',empName:'IT Stock (Glenda)',empEmail:'glenda.hababag@matchmove.com',location:'Philippines',assetType:'Macbook',model:'MacBook Air',serial:'C1MS79F2H3QF',purchaseDate:'2016-04-01',purchaseValue:85000,warrantyYears:9,status:'Active'},
+    {id:'A015',empName:'Francis Anthony Bautista',empEmail:'it@matchmove.com',location:'Philippines',assetType:'Laptop',model:'Dell Latitude 7420',serial:'1WPG7M3',purchaseDate:'2022-04-01',purchaseValue:75000,warrantyYears:3,status:'Active'},
+    {id:'A016',empName:'Jonalyn Vensiio',empEmail:'it@matchmove.com',location:'Philippines',assetType:'Macbook',model:'MacBook Pro (13-inch, M1, 2020)',serial:'C02H21RVQ05P',purchaseDate:'2020-04-01',purchaseValue:95000,warrantyYears:5,status:'Active'},
+    {id:'A017',empName:'Angeli Pajarillo',empEmail:'it@matchmove.com',location:'Philippines',assetType:'Macbook',model:'MacBook Pro (13-inch, M1, 2020)',serial:'C02DV35FQ05D',purchaseDate:'2020-04-01',purchaseValue:95000,warrantyYears:5,status:'Active'},
+    {id:'A018',empName:'Sondhey Lapradez',empEmail:'it@matchmove.com',location:'Philippines',assetType:'Macbook',model:'MacBook Pro (M1, 2020)',serial:'C02GP0C0Q05P',purchaseDate:'2020-04-01',purchaseValue:95000,warrantyYears:5,status:'Active'},
+    {id:'A019',empName:'Kim',empEmail:'it@matchmove.com',location:'Philippines',assetType:'Macbook',model:'MacBook Pro (13-inch, M1, 2020)',serial:'C02HC2P5Q05P',purchaseDate:'2019-04-01',purchaseValue:95000,warrantyYears:6,status:'Active'},
+    {id:'A020',empName:'Kevin Adriano',empEmail:'it@matchmove.com',location:'Philippines',assetType:'Macbook',model:'MacBook Pro (13-inch, M1, 2020)',serial:'C02HC2P5Q05P-2',purchaseDate:'2019-04-01',purchaseValue:95000,warrantyYears:6,status:'Active'},
+  ],
+
+  requests: [],
+
+  emailLogs: [],
+  driveStatus: 'loading', // loading | saving | ok | error
+};
+
+// ════════════════════════════════════════════════════════════
+// PERSISTENCE — Google Drive (assethub_data.json)
+// File ID: 1fVduj-BgCpAfGpKNDBAyGjuect8T-DgJ
+// Owned by: it@matchmove.com
+// ════════════════════════════════════════════════════════════
+const DRIVE_FILE_ID = '1fVduj-BgCpAfGpKNDBAyGjuect8T-DgJ';
+let _saveTimer = null;
+
+async function callClaude(userMsg) {
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      mcp_servers: [{
+        type: 'url',
+        url: 'https://drivemcp.googleapis.com/mcp/v1',
+        name: 'gdrive'
+      }],
+      messages: [{role: 'user', content: userMsg}]
+    })
+  });
+  const data = await res.json();
+  return data;
+}
+
+async function loadFromDrive() {
+  try {
+    S.driveStatus = 'loading';
+    render();
+    const data = await callClaude(
+      `Download the raw text content of Google Drive file with ID "${DRIVE_FILE_ID}" and return ONLY the raw JSON text, no explanation, no markdown, no extra text.`
+    );
+    // Find the text block with the JSON
+    let jsonText = '';
+    for (const block of data.content || []) {
+      if (block.type === 'text' && block.text && block.text.trim().startsWith('{')) {
+        jsonText = block.text.trim();
+        break;
+      }
+      if (block.type === 'mcp_tool_result') {
+        const t = block.content?.[0]?.text || '';
+        if (t.trim().startsWith('{')) { jsonText = t.trim(); break; }
+      }
+      if (block.type === 'text' && block.text) {
+        // extract JSON from prose if wrapped
+        const m = block.text.match(/\{[\s\S]*\}/);
+        if (m) { jsonText = m[0]; break; }
+      }
+    }
+    if (jsonText) {
+      const saved = JSON.parse(jsonText);
+      if (saved.assets) S.assets = saved.assets;
+      if (saved.requests) S.requests = saved.requests;
+      if (saved.emailLogs) S.emailLogs = saved.emailLogs;
+      if (saved.emailSettings) S.emailSettings = {...S.emailSettings, ...saved.emailSettings};
+      if (saved.adminAccounts) S.adminAccounts = saved.adminAccounts;
+      S.driveStatus = 'ok';
+    } else {
+      S.driveStatus = 'ok'; // file empty/new — start fresh
+    }
+  } catch(e) {
+    S.driveStatus = 'error';
+    console.error('Drive load error', e);
+  }
+  render();
+}
+
+function getPayload() {
+  return JSON.stringify({
+    assets: S.assets,
+    requests: S.requests,
+    emailLogs: S.emailLogs,
+    emailSettings: S.emailSettings,
+    adminAccounts: S.adminAccounts,
+  });
+}
+
+async function saveToDrive() {
+  try {
+    S.driveStatus = 'saving';
+    // tiny indicator — don't full re-render to avoid UI flicker
+    const ind = document.getElementById('drive-status-dot');
+    if (ind) ind.title = 'Saving to Drive…';
+    const payload = getPayload();
+    const b64 = btoa(unescape(encodeURIComponent(payload)));
+    await callClaude(
+      `Update the Google Drive file with ID "${DRIVE_FILE_ID}". Replace its entire content with the following JSON (upload as plain text / application/json). The JSON is base64-encoded for safe transfer — decode it first, then upload the decoded text as the file content.\n\nBase64: ${b64}\n\nAfter uploading, reply with just "SAVED".`
+    );
+    S.driveStatus = 'ok';
+    const ind2 = document.getElementById('drive-status-dot');
+    if (ind2) { ind2.title = 'Saved to Google Drive ✓'; ind2.style.background='var(--green)'; }
+  } catch(e) {
+    S.driveStatus = 'error';
+    console.error('Drive save error', e);
+  }
+}
+
+function scheduleSave() {
+  clearTimeout(_saveTimer);
+  _saveTimer = setTimeout(() => saveToDrive(), 1200);
+}
+
+
+const $ = id => document.getElementById(id);
+const today = () => new Date().toISOString().split('T')[0];
+const fmtDate = d => { if(!d) return '—'; return new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}); };
+const fmtCur = n => '₹' + Number(n).toLocaleString('en-IN');
+const genId = p => p + Date.now().toString().slice(-4);
+const initials = name => name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+
+function calcDep(a) {
+  const rate = (S.emailSettings.depRate || 25) / 100;
+  const yrs = (new Date() - new Date(a.purchaseDate)) / (1000*60*60*24*365.25);
+  const cur = Math.max(0, a.purchaseValue * Math.pow(1 - rate, yrs));
+  const dep = a.purchaseValue - cur;
+  return {
+    currentVal: Math.round(cur),
+    deprAmount: Math.round(dep),
+    deprPct: Math.min(100, Math.round((dep / a.purchaseValue) * 100)),
+    years: parseFloat(yrs.toFixed(1))
+  };
+}
+
+function calcWar(a) {
+  const alertDays = S.emailSettings.warAlertDays || 90;
+  const exp = new Date(a.purchaseDate);
+  exp.setFullYear(exp.getFullYear() + parseInt(a.warrantyYears));
+  const daysLeft = Math.round((exp - new Date()) / (1000*60*60*24));
+  const totalDays = parseInt(a.warrantyYears) * 365;
+  const pct = Math.max(0, Math.min(100, Math.round((daysLeft / totalDays) * 100)));
+  const status = daysLeft < 0 ? 'expired' : daysLeft < alertDays ? 'expiring' : 'active';
+  return { expiry: exp, daysLeft, pct, status };
+}
+
+function showToast(msg, type='success') {
+  S.toast = {msg, type};
+  render();
+  clearTimeout(S._tt);
+  S._tt = setTimeout(() => { S.toast = null; render(); }, 3500);
+}
+
+function logEmail(to, subject, body) {
+  S.emailLogs.unshift({
+    id: genId('E'), to, subject, body,
+    time: new Date().toLocaleTimeString('en-IN', {hour:'2-digit',minute:'2-digit'}),
+    date: fmtDate(today())
+  });
+}
+
+// ════════════════════════════════════════════════════════════
+// REAL EMAIL SENDING — Dual channel
+//
+// INCOMING (new requests → IT inbox):
+//   Web3Forms free API — browser POST → delivered to it@matchmove.com
+//
+// OUTGOING (replies to employees on approve/reject):
+//   SMTP.js — relays via smtpjs.com using Gmail SMTP
+//   FROM it@matchmove.com, TO the employee email
+// ════════════════════════════════════════════════════════════
+
+const W3F_ENDPOINT = 'https://api.web3forms.com/submit';
+const SMTP_USER     = 'it@matchmove.com';
+const SMTP_PASS     = 'lhan grgj bijg yewv'; // Gmail App Password
+
+// Load smtp.js once from CDN
+function ensureSmtpJs() {
+  return new Promise((resolve) => {
+    if (window.Email) { resolve(); return; }
+    const s = document.createElement('script');
+    s.src = 'https://smtpjs.com/v3/smtp.js';
+    s.onload = resolve;
+    s.onerror = () => { console.warn('[AssetHub] smtp.js failed to load'); resolve(); };
+    document.head.appendChild(s);
+  });
+}
+
+// OUTGOING: send FROM it@matchmove.com TO employee address via Gmail SMTP
+async function sendOutgoingSmtp(toAddress, subject, body) {
+  try {
+    await ensureSmtpJs();
+    if (!window.Email) { console.warn('[AssetHub] smtp.js unavailable'); return; }
+    const token = S.emailSettings.smtpjsToken || '';
+    const cfg = token
+      ? { SecureToken: token, To: toAddress, From: SMTP_USER, Subject: subject, Body: body.replace(/\n/g,'<br>') }
+      : { Host: 'smtp.gmail.com', Username: SMTP_USER, Password: SMTP_PASS, To: toAddress, From: SMTP_USER, Subject: subject, Body: body.replace(/\n/g,'<br>') };
+    await window.Email.send(cfg);
+    console.info('[AssetHub] \u2705 Outgoing SMTP sent from it@matchmove.com to', toAddress);
+  } catch(err) {
+    console.warn('[AssetHub] Outgoing SMTP error:', String(err));
+  }
+}
+
+// INCOMING: Web3Forms POST → delivers to it@matchmove.com
+async function sendIncomingW3F(subject, body) {
+  const accessKey = S.emailSettings.web3formsKey || '';
+  if (!accessKey) { console.warn('[AssetHub] No Web3Forms key — add in Settings'); return; }
+  try {
+    const fd = new FormData();
+    fd.append('access_key', accessKey);
+    fd.append('subject', subject);
+    fd.append('from_name', S.emailSettings.fromName);
+    fd.append('message', body + '\n\n---\nSent via AssetHub · Matchmove Payments');
+    fd.append('replyto', SMTP_USER);
+    fd.append('botcheck', '');
+    const resp = await fetch(W3F_ENDPOINT, { method:'POST', body:fd });
+    const result = await resp.json();
+    if (result.success) console.info('[AssetHub] \u2705 Incoming delivered to it@matchmove.com | Subject:', subject);
+    else console.warn('[AssetHub] Web3Forms error:', result.message);
+  } catch(err) {
+    console.warn('[AssetHub] Web3Forms error:', err.message);
+  }
+}
+
+// Master dispatcher
+// isAdmin=true  → new request / admin copy → Web3Forms → it@matchmove.com inbox
+// isAdmin=false → employee reply (approve/reject) → outgoing SMTP FROM it@matchmove.com
+function dispatchEmail(toAddress, subject, body, isAdmin) {
+  logEmail(toAddress, subject, body);
+  if (isAdmin !== false) {
+    sendIncomingW3F(subject, body);    // request notifications → IT inbox
+  } else {
+    sendOutgoingSmtp(toAddress, subject, body);  // replies → employee
+  }
+}
+function sendNotif(subject, body, employeeEmail) {
+  const adminTo = S.emailSettings.adminEmails.join(', ');
+  dispatchEmail(adminTo, subject, body, true);   // admin copy → W3F → it@matchmove.com inbox
+  if (employeeEmail && S.emailSettings.notifyEmployeeOnAction) {
+    dispatchEmail(employeeEmail, subject.replace('[AssetHub]','[AssetHub] RE:'), body, false); // reply → outgoing SMTP
+  }
+}
+
+function render() {
+  if (S.view !== 'login') scheduleSave();
+  document.getElementById('root').innerHTML =
+    S.view === 'login' ? renderLogin() :
+    S.view === 'public' ? renderPublic() :
+    renderAdmin();
+  bindAll();
+}
+
+// ════════════════════════════════════════════════════════════
+// LOGIN
+// ════════════════════════════════════════════════════════════
+function renderLogin() {
+  return `
+  ${renderToast()}
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="login-logo">
+        <div class="logo-icon" style="width:36px;height:36px;font-size:14px">AH</div>
+        <span style="font-weight:600;font-size:18px">AssetHub</span>
+      </div>
+      <div class="login-title">Welcome back</div>
+      <div class="login-sub">Matchmove Payments · IT Asset Management</div>
+      <div class="role-tabs">
+        <button class="role-tab ${S.loginRole==='admin'?'active':''}" data-role="admin">Admin Portal</button>
+        <button class="role-tab ${S.loginRole==='public'?'active':''}" data-role="public">Submit Request</button>
+      </div>
+      ${S.loginRole === 'admin' ? `
+        <div class="form-group" style="margin-bottom:12px">
+          <label>Email Address</label>
+          <input type="email" id="l-email" placeholder="admin@matchmove.com" value="${S.loginEmail}">
+        </div>
+        <div class="form-group" style="margin-bottom:8px">
+          <label>Password</label>
+          <input type="password" id="l-pass" placeholder="••••••••" value="${S.loginPass}">
+        </div>
+        ${S.loginErr ? `<div class="alert alert-red" style="margin-bottom:12px;padding:8px 12px;font-size:12px">${S.loginErr}</div>` : ''}
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:10px" id="do-login">Sign In →</button>
+      ` : `
+        <div class="alert alert-info" style="margin-bottom:18px">
+          <span>🔒</span>
+          <div>The public portal lets you submit asset requests. No login required — your request goes directly to <strong>${S.emailSettings.adminEmails[0]}</strong>.</div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:10px" id="go-public">Open Request Portal →</button>
+      `}
+      <div style="margin-top:20px;text-align:center;font-size:11px;color:var(--text3)">© 2026 Matchmove Payments Pte. Ltd.</div>
+    </div>
+  </div>`;
+}
+
+// ════════════════════════════════════════════════════════════
+// PUBLIC PORTAL
+// ════════════════════════════════════════════════════════════
+function renderPublic() {
+  const fd = S.formData || {};
+  return `
+  ${renderToast()}
+  <div class="public-wrap">
+    <div class="public-header">
+      <div class="logo">
+        <div class="logo-icon">AH</div>
+        <span>AssetHub · Employee Request Portal</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="badge badge-green">🔓 Public Access</span>
+        <button class="btn btn-sm" id="back-to-login">← Back</button>
+      </div>
+    </div>
+    <div class="public-content">
+      <div style="margin-bottom:24px">
+        <div class="page-title">Asset Request Portal</div>
+        <div class="page-sub">Submit an asset request — IT team will review and respond by email</div>
+      </div>
+      <div class="alert alert-info">
+        <span>🔒</span>
+        <div><strong>Restricted Portal:</strong> This page is for submitting requests only. Asset inventory, approval history, and admin settings are accessible to authorized IT staff only.</div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">New Asset Request</span>
+          <span class="badge badge-green">Open to All Staff</span>
+        </div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="form-group"><label>Your Full Name *</label><input type="text" id="p-empName" placeholder="e.g. Ravi Kumar" value="${fd.empName||''}"></div>
+            <div class="form-group"><label>Company Email *</label><input type="email" id="p-empEmail" placeholder="you@matchmove.com" value="${fd.empEmail||''}"></div>
+            <div class="form-group"><label>Location / Office</label>
+              <select id="p-location">
+                ${['India','Singapore','Philippines','Indonesia','Vietnam','Malaysia','Hong Kong'].map(l=>`<option ${(fd.location||'Philippines')===l?'selected':''}>${l}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group"><label>Request Type *</label>
+              <select id="p-type">
+                <option value="">Select...</option>
+                ${['New Asset','Replacement','Repair','Upgrade','Accessory'].map(t=>`<option ${fd.type===t?'selected':''}>${t}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group"><label>Asset Type *</label>
+              <select id="p-assetType">
+                <option value="">Select...</option>
+                ${['Macbook','Surface','Laptop','Desktop','Monitor','Keyboard/Mouse','Headset','Docking Station','Other'].map(t=>`<option ${fd.assetType===t?'selected':''}>${t}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group"><label>Priority</label>
+              <select id="p-priority">
+                ${['Low','Medium','High'].map(p=>`<option ${(fd.priority||'Medium')===p?'selected':''}>${p}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group full"><label>Preferred Model / Specification</label><input type="text" id="p-model" placeholder="e.g. Dell Latitude 5540, 16GB RAM, 512GB SSD" value="${fd.model||''}"></div>
+            <div class="form-group full"><label>Business Justification *</label><textarea id="p-reason" placeholder="Explain why this asset is needed for your work...">${fd.reason||''}</textarea></div>
+            <div class="form-group full"><label>Manager / Approver Email (optional)</label><input type="email" id="p-manager" placeholder="your.manager@matchmove.com" value="${fd.manager||''}"></div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px">
+            <button class="btn" id="p-clear">Clear Form</button>
+            <button class="btn btn-primary" id="p-submit">Submit Request →</button>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;font-size:12px;color:var(--text3);margin-top:8px">
+        Requests are sent to <strong>${S.emailSettings.adminEmails[0]}</strong> · IT Asset Management · Matchmove Payments
+      </div>
+    </div>
+  </div>`;
+}
+
+// ════════════════════════════════════════════════════════════
+// ADMIN SHELL
+// ════════════════════════════════════════════════════════════
+function renderAdmin() {
+  const pending = S.requests.filter(r=>r.status==='Pending').length;
+  const u = S.currentUser;
+  return `
+  ${renderToast()}
+  <div class="app">
+    <div class="header">
+      <div class="logo">
+        <div class="logo-icon">AH</div>
+        <span>AssetHub</span>
+        <span class="badge badge-purple" style="font-size:9px">Admin</span>
+      </div>
+      <div class="nav">
+        <button class="nav-btn ${S.page==='dashboard'?'active':''}" data-nav="dashboard">Dashboard</button>
+        <button class="nav-btn ${S.page==='assets'?'active':''}" data-nav="assets">Assets</button>
+        <button class="nav-btn ${S.page==='requests'?'active':''}" data-nav="requests">
+          Requests ${pending>0?`<span class="notif-dot"></span>`:''}
+        </button>
+        <button class="nav-btn ${S.page==='emails'?'active':''}" data-nav="emails">
+          Email Logs ${S.emailLogs.length>0?`<span class="badge badge-blue" style="font-size:9px;padding:1px 6px">${S.emailLogs.length}</span>`:''}
+        </button>
+        <button class="nav-btn ${S.page==='settings'?'active':''}" data-nav="settings">⚙ Settings</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+        <span id="drive-status-dot" style="width:8px;height:8px;border-radius:50%;display:inline-block;background:${S.driveStatus==='saving'?'var(--amber)':S.driveStatus==='error'?'var(--red)':'var(--green)'};transition:background .3s" title="${S.driveStatus==='saving'?'Saving to Drive…':S.driveStatus==='error'?'Drive sync error':'Saved to Google Drive ✓'}"></span>
+        <span style="font-size:11px;color:var(--text3)">Drive</span>
+        <a href="#" id="open-public-portal" style="font-size:12px;color:var(--blue);text-decoration:none;padding:4px 10px;border:0.5px solid var(--blue-light);border-radius:6px;white-space:nowrap">Public Portal ↗</a>
+        <div class="user-pill">
+          <div class="avatar av-admin">${initials(u.name)}</div>
+          <span>${u.name}</span>
+          <span class="badge badge-purple" style="font-size:9px">${u.role}</span>
+        </div>
+        <button class="btn btn-sm btn-danger" id="logout">Logout</button>
+      </div>
+    </div>
+    <div class="content">
+      ${S.page==='dashboard' ? renderDashboard() : ''}
+      ${S.page==='assets' ? renderAssets() : ''}
+      ${S.page==='requests' ? renderRequests() : ''}
+      ${S.page==='emails' ? renderEmailLogs() : ''}
+      ${S.page==='settings' ? renderSettings() : ''}
+    </div>
+  </div>
+  ${S.modal==='asset' ? renderAssetModal() : ''}
+  ${S.modal==='viewAsset' ? renderViewAssetModal() : ''}
+  ${S.modal==='viewReq' ? renderViewReqModal() : ''}
+  ${S.modal==='addAdmin' ? renderAddAdminModal() : ''}
+  `;
+}
+
+// ════════════════════════════════════════════════════════════
+// DASHBOARD
+// ════════════════════════════════════════════════════════════
+function renderDashboard() {
+  const total = S.assets.length;
+  const active = S.assets.filter(a=>a.status==='Active').length;
+  const pending = S.requests.filter(r=>r.status==='Pending').length;
+  const totalCur = S.assets.reduce((s,a)=>s+calcDep(a).currentVal, 0);
+  const totalDep = S.assets.reduce((s,a)=>s+calcDep(a).deprAmount, 0);
+  const expiring = S.assets.filter(a=>calcWar(a).status==='expiring').length;
+  const expired = S.assets.filter(a=>calcWar(a).status==='expired').length;
+
+  return `
+  <div class="page-title">Dashboard</div>
+  <div class="page-sub">Asset inventory overview — ${fmtDate(today())}</div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Total Assets</div><div class="stat-val" style="color:var(--blue)">${total}</div></div>
+    <div class="stat-card"><div class="stat-label">Active Assets</div><div class="stat-val" style="color:var(--green)">${active}</div></div>
+    <div class="stat-card"><div class="stat-label">Pending Requests</div><div class="stat-val" style="color:var(--amber)">${pending}</div></div>
+    <div class="stat-card"><div class="stat-label">Current Asset Value</div><div class="stat-val" style="font-size:16px">${fmtCur(totalCur)}</div></div>
+    <div class="stat-card"><div class="stat-label">Total Depreciation</div><div class="stat-val" style="color:var(--red);font-size:16px">${fmtCur(totalDep)}</div></div>
+    <div class="stat-card"><div class="stat-label">Warranty Expiring (${S.emailSettings.warAlertDays}d)</div><div class="stat-val" style="color:var(--amber)">${expiring}</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:3fr 2fr;gap:16px;align-items:start">
+    <div class="card">
+      <div class="card-head"><span class="card-title">Asset Overview</span><button class="btn btn-sm btn-primary" data-nav="assets">View All</button></div>
+      <table>
+        <thead><tr><th>Employee</th><th>Model</th><th>Current Value</th><th>Depreciation</th><th>Warranty</th></tr></thead>
+        <tbody>${S.assets.map(a => {
+          const d=calcDep(a); const w=calcWar(a);
+          return `<tr>
+            <td><div style="font-weight:500">${a.empName}</div><div style="font-size:11px;color:var(--text3)">${a.location}</div></td>
+            <td><div>${a.model}</div><div style="font-size:11px;color:var(--text3)">${a.assetType}</div></td>
+            <td style="font-weight:500">${fmtCur(d.currentVal)}</td>
+            <td>
+              <div style="font-size:11px">${d.deprPct}%</div>
+              <div class="progress-bar" style="width:64px"><div class="progress-fill" style="width:${d.deprPct}%;background:${d.deprPct<40?'var(--green)':d.deprPct<70?'var(--amber)':'var(--red)'}"></div></div>
+            </td>
+            <td><span class="badge ${w.status==='active'?'badge-green':w.status==='expiring'?'badge-amber':'badge-red'}" style="font-size:10px">${w.status==='active'?'Active':w.status==='expiring'?'Expiring':'Expired'}</span></td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">Pending Approvals</span><button class="btn btn-sm btn-primary" data-nav="requests">All Requests</button></div>
+      ${S.requests.filter(r=>r.status==='Pending').length === 0
+        ? '<div class="empty-state">No pending requests ✓</div>'
+        : S.requests.filter(r=>r.status==='Pending').map(r => `
+        <div style="padding:11px 16px;border-bottom:0.5px solid var(--border)">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
+            <span style="font-weight:500;font-size:13px">${r.empName}</span>
+            <span class="badge ${r.priority==='High'?'badge-red':r.priority==='Medium'?'badge-amber':'badge-gray'}">${r.priority}</span>
+          </div>
+          <div style="font-size:11px;color:var(--text3);margin-bottom:8px">${r.type} · ${r.assetType} · ${fmtDate(r.date)}</div>
+          <div class="action-btns">
+            <button class="btn btn-xs btn-success" data-quick-approve="${r.id}">✓ Approve</button>
+            <button class="btn btn-xs btn-danger" data-quick-reject="${r.id}">✗ Reject</button>
+            <button class="btn btn-xs" data-view-req="${r.id}">Details</button>
+          </div>
+        </div>`).join('')}
+    </div>
+  </div>
+  ${expired>0 ? `<div class="alert alert-warning">⚠ <div><strong>${expired} asset${expired>1?'s':''}</strong> have expired warranties. Consider renewal or replacement.</div></div>` : ''}
+  ${expiring>0 ? `<div class="alert alert-info">ℹ <div><strong>${expiring} asset${expiring>1?'s':''}</strong> warrant${expiring===1?'y':'ies'} expiring within ${S.emailSettings.warAlertDays} days.</div></div>` : ''}
+  `;
+}
+
+// ════════════════════════════════════════════════════════════
+// ASSETS
+// ════════════════════════════════════════════════════════════
+function renderAssets() {
+  const filtered = S.assets.filter(a => {
+    const s = S.assetSearch.toLowerCase();
+    const m = !s || [a.empName,a.model,a.serial,a.empEmail,a.location].some(x=>x.toLowerCase().includes(s));
+    return m && (S.assetFilter==='All' || a.assetType===S.assetFilter);
+  });
+  return `
+  <div class="page-title">Asset Inventory</div>
+  <div class="page-sub">${S.assets.length} assets registered · ${S.assets.filter(a=>a.status==='Active').length} active</div>
+  <div class="card">
+    <div class="card-head">
+      <div class="toolbar">
+        <input type="text" class="search-input" id="asset-search" placeholder="Search by name, model, serial, email..." value="${S.assetSearch}">
+        <select class="select-filter" id="asset-filter">
+          ${['All','Macbook','Surface','Laptop','Desktop','Monitor','Peripheral','Other'].map(t=>`<option ${S.assetFilter===t?'selected':''}>${t}</option>`).join('')}
+        </select>
+      </div>
+      <button class="btn btn-primary" id="add-asset-btn">+ Add Asset</button>
+    </div>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr>
+        <th>Employee</th><th>Type</th><th>Model</th><th>Serial No.</th>
+        <th>Purchase Date</th><th>Purchase Value</th><th>Current Value</th>
+        <th>Depreciation</th><th>Warranty</th><th>Status</th><th>Actions</th>
+      </tr></thead>
+      <tbody>
+        ${filtered.length===0 ? `<tr><td colspan="11"><div class="empty-state"><div class="empty-icon">📦</div><div>No assets found</div></div></td></tr>` :
+        filtered.map(a => {
+          const d=calcDep(a); const w=calcWar(a);
+          return `<tr>
+            <td>
+              <div style="font-weight:500">${a.empName}</div>
+              <div style="font-size:11px;color:var(--text3)">${a.empEmail}</div>
+              <div style="font-size:11px;color:var(--text3)">${a.location}</div>
+            </td>
+            <td><span class="badge badge-blue">${a.assetType}</span></td>
+            <td style="white-space:nowrap">${a.model}</td>
+            <td><code>${a.serial}</code></td>
+            <td style="white-space:nowrap">${fmtDate(a.purchaseDate)}</td>
+            <td>${fmtCur(a.purchaseValue)}</td>
+            <td style="font-weight:500;color:var(--green)">${fmtCur(d.currentVal)}</td>
+            <td>
+              <div style="font-size:12px">${d.deprPct}% — ${fmtCur(d.deprAmount)}</div>
+              <div class="progress-bar" style="width:80px"><div class="progress-fill" style="width:${d.deprPct}%;background:${d.deprPct<40?'var(--green)':d.deprPct<70?'var(--amber)':'var(--red)'}"></div></div>
+            </td>
+            <td>
+              <span class="${w.status==='active'?'warranty-ok':w.status==='expiring'?'warranty-expiring':'warranty-expired'}" style="font-size:12px;font-weight:500">${w.status==='expired'?'Expired':w.daysLeft+'d left'}</span>
+              <div style="font-size:11px;color:var(--text3)">${fmtDate(w.expiry)}</div>
+            </td>
+            <td><span class="badge ${a.status==='Active'?'badge-green':'badge-gray'}">${a.status}</span></td>
+            <td><div class="action-btns">
+              <button class="btn btn-sm" data-view-asset="${a.id}">View</button>
+              <button class="btn btn-sm" data-edit-asset="${a.id}">Edit</button>
+            </div></td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+    </div>
+  </div>`;
+}
+
+// ════════════════════════════════════════════════════════════
+// REQUESTS
+// ════════════════════════════════════════════════════════════
+function renderRequests() {
+  const tabs = ['all','pending','approved','rejected'];
+  const filtered = S.requests.filter(r => {
+    if (S.reqTab!=='all' && r.status.toLowerCase()!==S.reqTab) return false;
+    if (S.reqFilter!=='All' && r.type!==S.reqFilter) return false;
+    return true;
+  });
+  return `
+  <div class="page-title">Asset Requests</div>
+  <div class="page-sub">Manage and approve employee asset requests</div>
+  <div class="tab-bar">
+    ${tabs.map(t=>`<button class="tab ${S.reqTab===t?'active':''}" data-req-tab="${t}">${t.charAt(0).toUpperCase()+t.slice(1)}${t==='pending'?` (${S.requests.filter(r=>r.status==='Pending').length})`:''}</button>`).join('')}
+  </div>
+  <div class="toolbar" style="margin-bottom:14px">
+    <select class="select-filter" id="req-filter">
+      ${['All','New Asset','Replacement','Repair','Upgrade','Accessory'].map(t=>`<option ${S.reqFilter===t?'selected':''}>${t}</option>`).join('')}
+    </select>
+    <span style="font-size:12px;color:var(--text3)">${filtered.length} request${filtered.length!==1?'s':''} shown</span>
+  </div>
+  ${filtered.length===0 ? `<div class="empty-state" style="padding:60px"><div class="empty-icon">📋</div><div>No requests found</div></div>` :
+  filtered.map(r => `
+  <div class="req-card">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="avatar av-admin" style="width:38px;height:38px;font-size:13px">${initials(r.empName)}</div>
+        <div>
+          <div style="font-weight:500;font-size:14px">${r.empName}</div>
+          <div style="font-size:12px;color:var(--text3)">${r.empEmail} · ${fmtDate(r.date)}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span class="badge ${r.priority==='High'?'badge-red':r.priority==='Medium'?'badge-amber':'badge-gray'}">${r.priority}</span>
+        <span class="badge badge-blue">${r.type}</span>
+        <span class="badge ${r.status==='Pending'?'badge-amber':r.status==='Approved'?'badge-green':'badge-red'}">${r.status}</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px">
+      <div><div style="font-size:11px;color:var(--text3)">Asset Type</div><div style="font-size:13px;font-weight:500">${r.assetType}</div></div>
+      <div><div style="font-size:11px;color:var(--text3)">Requested Model</div><div style="font-size:13px;font-weight:500">${r.model||'—'}</div></div>
+      <div style="flex:1"><div style="font-size:11px;color:var(--text3)">Reason</div><div style="font-size:13px">${r.reason}</div></div>
+    </div>
+    ${r.comments ? `<div style="background:var(--surface2);border-radius:6px;padding:8px 12px;font-size:12px;color:var(--text2);margin-bottom:10px"><strong>Admin note:</strong> ${r.comments}</div>` : ''}
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <div style="font-size:11px;color:var(--text3)">${r.approvedBy ? `Actioned by <strong>${r.approvedBy}</strong> on ${fmtDate(r.approvedDate)}` : ''}</div>
+      <div class="action-btns">
+        <button class="btn btn-sm" data-view-req="${r.id}">View Details</button>
+        ${r.status==='Pending' ? `
+          <button class="btn btn-sm btn-success" data-quick-approve="${r.id}">✓ Approve</button>
+          <button class="btn btn-sm btn-danger" data-quick-reject="${r.id}">✗ Reject</button>
+        ` : ''}
+      </div>
+    </div>
+  </div>`).join('')}`;
+}
+
+// ════════════════════════════════════════════════════════════
+// EMAIL LOGS
+// ════════════════════════════════════════════════════════════
+function renderEmailLogs() {
+  const hasKey = !!(S.emailSettings.web3formsKey);
+  return `
+  <div class="page-title">Email Notification Logs</div>
+  <div class="page-sub">All emails triggered by AssetHub — ${hasKey ? '✅ Real delivery active → it@matchmove.com' : '⚠ Portal log only — add Web3Forms key in Settings to send real emails'}</div>
+  ${!hasKey ? `
+  <div class="alert alert-warning" style="margin-bottom:16px">
+    <span>⚠</span>
+    <div>
+      <strong>Real email delivery is not yet active.</strong> These emails are only shown here in the portal — nothing is reaching <code>it@matchmove.com</code>.<br style="margin-bottom:4px">
+      <strong>Fix (2 min):</strong> Visit <a href="https://web3forms.com" target="_blank" style="color:var(--amber);font-weight:600">web3forms.com ↗</a>, enter <code>it@matchmove.com</code>, copy the free Access Key, then paste it under <strong>⚙ Settings → Email Sending → Web3Forms Access Key</strong>.
+    </div>
+  </div>` : `
+  <div class="alert alert-success" style="margin-bottom:16px">
+    <span>✅</span>
+    <div><strong>Real delivery active.</strong> All emails below were also delivered to <code>it@matchmove.com</code> via Web3Forms.</div>
+  </div>`}
+  ${S.emailLogs.length===0 ? `
+    <div class="empty-state" style="padding:70px">
+      <div class="empty-icon">📧</div>
+      <div>No email notifications yet</div>
+      <div style="font-size:12px;margin-top:8px">Submit or action a request to generate email logs</div>
+    </div>` :
+  S.emailLogs.map(e => `
+  <div class="card" style="margin-bottom:12px">
+    <div class="card-body">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:18px">📧</span>
+          <strong style="font-size:14px">${e.subject}</strong>
+        </div>
+        <span style="font-size:11px;color:var(--text3)">${e.date} · ${e.time}</span>
+      </div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:6px">To: <strong>${e.to}</strong></div>
+      <div class="email-preview">${e.body}</div>
+    </div>
+  </div>`).join('')}`;
+}
+
+// ════════════════════════════════════════════════════════════
+// SETTINGS
+// ════════════════════════════════════════════════════════════
+function renderSettings() {
+  const es = S.emailSettings;
+  return `
+  <div class="page-title">Settings</div>
+  <div class="page-sub">Configure SMTP, email notifications, admin accounts, and system preferences</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start">
+  <div>
+    <div class="settings-section">
+      <div class="settings-section-title">📧 Email Configuration — Two Channels</div>
+
+      <!-- STATUS ROW -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+        <div style="padding:10px 12px;border-radius:8px;background:${es.web3formsKey?'var(--green-bg)':'var(--amber-bg)'};border:0.5px solid ${es.web3formsKey?'var(--green)':'var(--amber)'}">
+          <div style="font-size:11px;font-weight:600;color:${es.web3formsKey?'var(--green)':'var(--amber)'};margin-bottom:2px">📥 INCOMING (requests → IT)</div>
+          <div style="font-size:11px;color:${es.web3formsKey?'var(--green)':'var(--amber)'}">
+            ${es.web3formsKey ? '✅ Active — delivers to it@matchmove.com' : '⚠ Needs Web3Forms key below'}
+          </div>
+        </div>
+        <div style="padding:10px 12px;border-radius:8px;background:var(--blue-bg);border:0.5px solid var(--blue-light)">
+          <div style="font-size:11px;font-weight:600;color:var(--blue);margin-bottom:2px">📤 OUTGOING (IT → employees)</div>
+          <div style="font-size:11px;color:var(--blue)">✅ Active — sends from it@matchmove.com via Gmail SMTP (smtp.js)</div>
+        </div>
+      </div>
+
+      <!-- OUTGOING SMTP (pre-filled, read-only reference) -->
+      <div style="margin-bottom:14px">
+        <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px">📤 Outgoing SMTP — pre-configured</div>
+        <div style="background:var(--surface2);border-radius:8px;padding:12px;font-size:12px;line-height:1.8">
+          <div><span style="color:var(--text3);width:100px;display:inline-block">Host:</span> <code>smtp.gmail.com:587</code> (STARTTLS)</div>
+          <div><span style="color:var(--text3);width:100px;display:inline-block">Username:</span> <code>it@matchmove.com</code></div>
+          <div><span style="color:var(--text3);width:100px;display:inline-block">App Password:</span> <code>lhan grgj bijg yewv</code></div>
+          <div><span style="color:var(--text3);width:100px;display:inline-block">From:</span> <code>AssetHub — Matchmove IT &lt;it@matchmove.com&gt;</code></div>
+          <div style="margin-top:6px;font-size:11px;color:var(--text3)">Relay: smtp.js (smtpjs.com CDN) — loaded automatically on first send. Outgoing emails use these credentials to send from it@matchmove.com to employee addresses.</div>
+        </div>
+        <div style="margin-top:8px">
+          <label style="font-size:12px;font-weight:500;color:var(--text2)">From Name</label>
+          <input type="text" id="s-fromName" value="${es.fromName}" style="margin-top:4px">
+        </div>
+        <div style="margin-top:8px">
+          <label style="font-size:12px;font-weight:500;color:var(--text2)">smtpjs SecureToken <span style="font-weight:400;color:var(--text3)">(optional — hides password from browser source)</span></label>
+          <input type="text" id="s-smtpjsToken" value="${es.smtpjsToken||''}" placeholder="Get at smtpjs.com → Encrypt Credentials (optional)" style="margin-top:4px;font-family:monospace;font-size:12px">
+          <div class="pass-hint">If blank, credentials are used directly (safe for internal tools). Generate at <a href="https://smtpjs.com" target="_blank" style="color:var(--blue)">smtpjs.com ↗</a> → Encrypt Credentials.</div>
+        </div>
+      </div>
+
+      <!-- INCOMING Web3Forms -->
+      <div style="border-top:0.5px solid var(--border);padding-top:14px;margin-top:4px">
+        <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px">📥 Incoming Channel — Web3Forms Access Key</div>
+        <div class="alert alert-info" style="margin-bottom:10px;font-size:12px">
+          <span>ℹ</span>
+          <div>
+            <strong>One-time setup (2 min):</strong> Go to <a href="https://web3forms.com" target="_blank" style="color:var(--blue)">web3forms.com ↗</a> → enter <code>it@matchmove.com</code> → click <strong>Create Access Key</strong> → check inbox → paste key below. Free — 250 emails/month.
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Web3Forms Access Key</label>
+          <input type="text" id="s-w3fKey" value="${es.web3formsKey||''}" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" style="font-family:monospace;font-size:12px">
+          <div class="pass-hint">${es.web3formsKey ? '✅ Active — new request emails go to it@matchmove.com' : '⚠ No key — new request emails are only shown in portal, not in inbox'}</div>
+        </div>
+      </div>
+
+      <!-- Hidden SMTP fields kept for state -->
+      <input type="hidden" id="s-smtpHost" value="${es.smtpHost}">
+      <input type="hidden" id="s-smtpPort" value="${es.smtpPort}">
+      <input type="hidden" id="s-smtpUser" value="${es.smtpUser}">
+      <input type="hidden" id="s-smtpPass" value="${es.smtpPass}">
+      <input type="hidden" id="s-fromEmail" value="${es.fromEmail}">
+
+      <div style="margin-top:14px;display:flex;gap:8px">
+        <button class="btn btn-primary" id="save-smtp">Save Settings</button>
+        <button class="btn" id="test-smtp">📨 Send Test Email to it@matchmove.com</button>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">🔔 Notification Preferences</div>
+      ${[
+        {key:'notifyOnNew', label:'Notify Admins on New Request', desc:'Email all admin recipients when a new request is submitted'},
+        {key:'notifyOnApprove', label:'Notify on Approval', desc:'Email sent when a request is approved'},
+        {key:'notifyOnReject', label:'Notify on Rejection', desc:'Email sent when a request is rejected'},
+        {key:'notifyEmployeeOnAction', label:'Email Employee on Decision', desc:'Employee receives approval or rejection email automatically'},
+        {key:'ccRequester', label:'CC Requester on Admin Emails', desc:'Requester is CC\'d on all related admin notifications'},
+        {key:'dailyDigest', label:'Daily Digest Summary', desc:'Send a pending-requests summary to admins every morning'},
+      ].map(t=>`
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <strong>${t.label}</strong>
+          <span>${t.desc}</span>
+        </div>
+        <button class="toggle ${es[t.key]?'on':''}" data-toggle="${t.key}"></button>
+      </div>`).join('')}
+      ${es.dailyDigest ? `
+      <div style="margin-top:12px"><div class="form-group">
+        <label>Digest Send Time</label>
+        <input type="text" id="s-digestTime" value="${es.digestTime}" style="width:120px">
+      </div></div>` : ''}
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">📉 Depreciation & Warranty Settings</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Annual Depreciation Rate (%)</label>
+          <input type="number" id="s-depRate" value="${es.depRate}" min="1" max="100">
+          <div class="pass-hint">Uses declining balance (WDV) method. Default: 25%</div>
+        </div>
+        <div class="form-group">
+          <label>Warranty Alert Threshold (days)</label>
+          <input type="number" id="s-warAlert" value="${es.warAlertDays}" min="7" max="365">
+          <div class="pass-hint">Assets expiring within this many days are flagged. Default: 90</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:12px" id="save-dep">Save Settings</button>
+    </div>
+  </div>
+
+  <div>
+    <div class="settings-section">
+      <div class="settings-section-title">📬 Request Receiving Email Addresses</div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:10px">All new asset requests are emailed to these addresses. Default receiving address: <strong>it@matchmove.com</strong></div>
+      <div style="margin-bottom:12px;min-height:32px;line-height:1.8">
+        ${es.adminEmails.map(em=>`
+        <span class="email-chip">
+          ${em}
+          <button data-remove-email="${em}" title="Remove">×</button>
+        </span>`).join('')}
+      </div>
+      <div style="display:flex;gap:8px">
+        <input type="email" id="new-admin-email" placeholder="Add recipient email..." value="${S.newAdminEmail}" style="flex:1">
+        <button class="btn btn-primary" id="add-admin-email" style="flex-shrink:0">Add</button>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title" style="display:flex;align-items:center;justify-content:space-between">
+        <span>👤 Admin Accounts</span>
+        <button class="btn btn-sm btn-primary" id="add-admin-btn">+ Add Admin</button>
+      </div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:10px">Admin accounts can log in to the admin portal. Credentials are used on the login screen.</div>
+      <table>
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr></thead>
+        <tbody>
+          ${S.adminAccounts.map(a=>`<tr>
+            <td style="font-weight:500">${a.name}</td>
+            <td style="font-size:12px">${a.email}</td>
+            <td><span class="badge badge-purple">${a.role}</span></td>
+            <td>
+              <button class="btn btn-xs btn-danger" data-remove-admin="${a.email}" ${S.adminAccounts.length<=1?'disabled title="Cannot remove last admin"':''}>Remove</button>
+            </td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">ℹ System Information</div>
+      <div class="info-row"><span class="info-label">Application</span><span class="info-val">AssetHub v2.0 — Matchmove Payments</span></div>
+      <div class="info-row"><span class="info-label">Total Assets</span><span class="info-val">${S.assets.length}</span></div>
+      <div class="info-row"><span class="info-label">Total Requests</span><span class="info-val">${S.requests.length} (${S.requests.filter(r=>r.status==='Pending').length} pending)</span></div>
+      <div class="info-row"><span class="info-label">Email Logs</span><span class="info-val">${S.emailLogs.length} entries</span></div>
+      <div class="info-row"><span class="info-label">Default Inbox</span><span class="info-val">it@matchmove.com</span></div>
+      <div class="info-row"><span class="info-label">Data Storage</span><span class="info-val" style="display:flex;align-items:center;gap:6px">
+        <span style="color:${S.driveStatus==='ok'?'var(--green)':S.driveStatus==='error'?'var(--red)':'var(--amber)'}">●</span>
+        Google Drive · <code>assethub_data.json</code> · it@matchmove.com
+        <span class="badge ${S.driveStatus==='ok'?'badge-green':S.driveStatus==='error'?'badge-red':'badge-amber'}">${S.driveStatus==='ok'?'Synced':S.driveStatus==='saving'?'Saving…':'Error'}</span>
+      </span></div>
+      <div class="info-row"><span class="info-label">Drive File ID</span><span class="info-val"><code>1fVduj-BgCpAfGpKNDBAyGjuect8T-DgJ</code></span></div>
+      <div class="info-row"><span class="info-label">Data Retention</span><span class="info-val">Permanent (until manually deleted from Drive)</span></div>
+    </div>
+  </div>
+  </div>`;
+}
+
+// ════════════════════════════════════════════════════════════
+// MODALS
+// ════════════════════════════════════════════════════════════
+function renderAssetModal() {
+  const a = S.editAsset;
+  const fd = S.formData || {};
+  const isEdit = !!a;
+  const showCalc = fd.purchaseDate && fd.purchaseValue;
+  return `
+  <div class="modal-overlay" id="m-overlay">
+    <div class="modal">
+      <div class="modal-head">
+        <span style="font-weight:500;font-size:15px">${isEdit?'Edit Asset':'Add New Asset'}</span>
+        <button class="close-btn" data-close-modal>×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group"><label>Employee Name *</label><input type="text" id="f-empName" value="${fd.empName||''}"></div>
+          <div class="form-group"><label>Employee Email *</label><input type="email" id="f-empEmail" value="${fd.empEmail||''}"></div>
+          <div class="form-group"><label>Location *</label>
+            <select id="f-location">${['India','Singapore','Philippines','Indonesia','Vietnam','Malaysia','Hong Kong'].map(l=>`<option ${(fd.location||'Philippines')===l?'selected':''}>${l}</option>`).join('')}</select>
+          </div>
+          <div class="form-group"><label>Asset Type *</label>
+            <select id="f-assetType">${['Macbook','Surface','Laptop','Desktop','Monitor','Peripheral','Other'].map(t=>`<option ${(fd.assetType||'Laptop')===t?'selected':''}>${t}</option>`).join('')}</select>
+          </div>
+          <div class="form-group"><label>Model *</label><input type="text" id="f-model" value="${fd.model||''}"></div>
+          <div class="form-group"><label>Serial Number *</label><input type="text" id="f-serial" value="${fd.serial||''}"></div>
+          <div class="form-group"><label>Purchase Date *</label><input type="date" id="f-purchaseDate" value="${fd.purchaseDate||''}"></div>
+          <div class="form-group"><label>Purchase Value (₹) *</label><input type="number" id="f-purchaseValue" value="${fd.purchaseValue||''}"></div>
+          <div class="form-group"><label>Warranty (Years) *</label>
+            <select id="f-warrantyYears">${[1,2,3,4,5].map(y=>`<option ${(parseInt(fd.warrantyYears)||3)===y?'selected':''}>${y}</option>`).join('')}</select>
+          </div>
+          <div class="form-group"><label>Status</label>
+            <select id="f-status">
+              <option ${(fd.status||'Active')==='Active'?'selected':''}>Active</option>
+              <option ${fd.status==='Inactive'?'selected':''}>Inactive</option>
+            </select>
+          </div>
+        </div>
+        ${showCalc ? `
+        <div style="margin-top:16px;background:var(--surface2);border-radius:8px;padding:12px">
+          <div class="section-head" style="margin-top:0">Live Calculated Preview</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+            ${(()=>{
+              const tmp = {purchaseDate:fd.purchaseDate, purchaseValue:parseFloat(fd.purchaseValue)||0, warrantyYears:parseInt(fd.warrantyYears)||3};
+              const d=calcDep(tmp); const w=calcWar(tmp);
+              return `
+              <div><div class="stat-label">Current Value</div><div style="font-weight:500;color:var(--green)">${fmtCur(d.currentVal)}</div></div>
+              <div><div class="stat-label">Depreciation</div><div style="font-weight:500;color:var(--red)">${d.deprPct}% (${fmtCur(d.deprAmount)})</div></div>
+              <div><div class="stat-label">Warranty</div><div style="font-weight:500;color:${w.status==='active'?'var(--green)':w.status==='expiring'?'var(--amber)':'var(--red)'}">${w.status==='expired'?'Expired':w.daysLeft+'d left'}</div></div>
+              `;
+            })()}
+          </div>
+        </div>` : ''}
+      </div>
+      <div class="modal-foot">
+        <button class="btn" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" id="save-asset">${isEdit?'Update Asset':'Add Asset'}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderViewAssetModal() {
+  const a = S.viewAsset; if(!a) return '';
+  const d = calcDep(a); const w = calcWar(a);
+  const depColor = d.deprPct<40?'var(--green)':d.deprPct<70?'var(--amber)':'var(--red)';
+  return `
+  <div class="modal-overlay" id="m-overlay">
+    <div class="modal">
+      <div class="modal-head">
+        <div><div style="font-weight:500;font-size:15px">${a.model}</div><div style="font-size:12px;color:var(--text3)">${a.id} · ${a.assetType}</div></div>
+        <button class="close-btn" data-close-modal>×</button>
+      </div>
+      <div class="modal-body">
+        <div class="section-head">Employee</div>
+        <div class="info-row"><span class="info-label">Employee Name</span><span class="info-val">${a.empName}</span></div>
+        <div class="info-row"><span class="info-label">Email</span><span class="info-val">${a.empEmail}</span></div>
+        <div class="info-row"><span class="info-label">Location</span><span class="info-val">${a.location}</span></div>
+        <div class="section-head">Asset Details</div>
+        <div class="info-row"><span class="info-label">Asset Type</span><span class="info-val"><span class="badge badge-blue">${a.assetType}</span></span></div>
+        <div class="info-row"><span class="info-label">Model</span><span class="info-val">${a.model}</span></div>
+        <div class="info-row"><span class="info-label">Serial Number</span><span class="info-val"><code>${a.serial}</code></span></div>
+        <div class="info-row"><span class="info-label">Purchase Date</span><span class="info-val">${fmtDate(a.purchaseDate)}</span></div>
+        <div class="info-row"><span class="info-label">Purchase Value</span><span class="info-val">${fmtCur(a.purchaseValue)}</span></div>
+        <div class="info-row"><span class="info-label">Status</span><span class="info-val"><span class="badge ${a.status==='Active'?'badge-green':'badge-gray'}">${a.status}</span></span></div>
+        <div class="section-head">Calculated Values</div>
+        <div class="info-row"><span class="info-label">Asset Age</span><span class="info-val">${d.years} years</span></div>
+        <div class="info-row"><span class="info-label">Current Value</span><span class="info-val" style="color:var(--green)">${fmtCur(d.currentVal)}</span></div>
+        <div class="info-row">
+          <span class="info-label">Depreciation</span>
+          <span class="info-val">
+            <div>${fmtCur(d.deprAmount)} (${d.deprPct}%)</div>
+            <div class="progress-bar" style="width:150px;margin-top:5px"><div class="progress-fill" style="width:${d.deprPct}%;background:${depColor}"></div></div>
+          </span>
+        </div>
+        <div class="section-head">Warranty</div>
+        <div class="info-row"><span class="info-label">Warranty Duration</span><span class="info-val">${a.warrantyYears} year${a.warrantyYears>1?'s':''}</span></div>
+        <div class="info-row"><span class="info-label">Warranty Expiry</span><span class="info-val">${fmtDate(w.expiry)}</span></div>
+        <div class="info-row">
+          <span class="info-label">Warranty Status</span>
+          <span class="info-val">
+            <span class="badge ${w.status==='active'?'badge-green':w.status==='expiring'?'badge-amber':'badge-red'}">${w.status==='expired'?'Expired':w.status==='expiring'?'Expiring Soon':'Active'}</span>
+            ${w.status!=='expired'?`<span style="font-size:12px;color:var(--text3);margin-left:6px">${w.daysLeft} days remaining</span>`:''}
+          </span>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" data-close-modal>Close</button>
+        <button class="btn btn-primary" data-edit-from-view="${a.id}">Edit Asset</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderViewReqModal() {
+  const r = S.viewRequest; if(!r) return '';
+  return `
+  <div class="modal-overlay" id="m-overlay">
+    <div class="modal">
+      <div class="modal-head">
+        <div><div style="font-weight:500;font-size:15px">Request ${r.id}</div><div style="font-size:12px;color:var(--text3)">${r.type} · ${fmtDate(r.date)}</div></div>
+        <button class="close-btn" data-close-modal>×</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-row"><span class="info-label">Employee</span><span class="info-val">${r.empName}</span></div>
+        <div class="info-row"><span class="info-label">Email</span><span class="info-val">${r.empEmail}</span></div>
+        <div class="info-row"><span class="info-label">Request Type</span><span class="info-val"><span class="badge badge-blue">${r.type}</span></span></div>
+        <div class="info-row"><span class="info-label">Asset Type</span><span class="info-val">${r.assetType}</span></div>
+        <div class="info-row"><span class="info-label">Model Requested</span><span class="info-val">${r.model||'—'}</span></div>
+        <div class="info-row"><span class="info-label">Priority</span><span class="info-val"><span class="badge ${r.priority==='High'?'badge-red':r.priority==='Medium'?'badge-amber':'badge-gray'}">${r.priority}</span></span></div>
+        <div class="info-row"><span class="info-label">Status</span><span class="info-val"><span class="badge ${r.status==='Pending'?'badge-amber':r.status==='Approved'?'badge-green':'badge-red'}">${r.status}</span></span></div>
+        <div class="info-row"><span class="info-label">Justification</span><span class="info-val">${r.reason}</span></div>
+        ${r.comments ? `<div class="info-row"><span class="info-label">Admin Comments</span><span class="info-val">${r.comments}</span></div>` : ''}
+        ${r.approvedBy ? `<div class="info-row"><span class="info-label">Actioned By</span><span class="info-val">${r.approvedBy} on ${fmtDate(r.approvedDate)}</span></div>` : ''}
+        ${r.status==='Pending' ? `
+        <div style="margin-top:16px;border-top:0.5px solid var(--border);padding-top:16px">
+          <div class="section-head" style="margin-top:0">Admin Decision</div>
+          <div class="form-group" style="margin-bottom:14px">
+            <label>Comments / Reason (optional)</label>
+            <textarea id="modal-comment" placeholder="Add a note for the employee..."></textarea>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-success" style="flex:1;justify-content:center" data-modal-approve="${r.id}">✓ Approve Request</button>
+            <button class="btn btn-danger" style="flex:1;justify-content:center" data-modal-reject="${r.id}">✗ Reject Request</button>
+          </div>
+        </div>` : ''}
+      </div>
+      <div class="modal-foot"><button class="btn" data-close-modal>Close</button></div>
+    </div>
+  </div>`;
+}
+
+function renderAddAdminModal() {
+  const fd = S.formData || {};
+  return `
+  <div class="modal-overlay" id="m-overlay">
+    <div class="modal" style="max-width:440px">
+      <div class="modal-head">
+        <span style="font-weight:500;font-size:15px">Add Admin Account</span>
+        <button class="close-btn" data-close-modal>×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:12px"><label>Full Name *</label><input type="text" id="na-name" placeholder="e.g. John Smith" value="${fd.name||''}"></div>
+        <div class="form-group" style="margin-bottom:12px"><label>Email Address *</label><input type="email" id="na-email" placeholder="john@matchmove.com" value="${fd.email||''}"></div>
+        <div class="form-group" style="margin-bottom:12px"><label>Role</label>
+          <select id="na-role">${['IT Admin','Super Admin','Read Only'].map(r=>`<option ${(fd.role||'IT Admin')===r?'selected':''}>${r}</option>`).join('')}</select>
+        </div>
+        <div class="form-group"><label>Password *</label><input type="password" id="na-pass" value="${fd.pass||''}"></div>
+        <div class="pass-hint">This password is used to log in to the admin portal.</div>
+        <div class="alert alert-info" style="margin-top:14px;font-size:12px">
+          ℹ The new admin's email will automatically be added to the notification recipient list.
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" id="save-admin">Add Admin</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderToast() {
+  if (!S.toast) return '';
+  return `<div class="toast toast-${S.toast.type}">${S.toast.msg}</div>`;
+}
+
+// ════════════════════════════════════════════════════════════
+// ACTION HELPERS
+// ════════════════════════════════════════════════════════════
+function doApprove(rid, comment) {
+  const idx = S.requests.findIndex(r=>r.id===rid);
+  if (idx < 0) return;
+  const r = S.requests[idx];
+  S.requests[idx] = {...r, status:'Approved', approvedBy:S.currentUser?.name||'Admin', approvedDate:today(), comments:comment||'Request approved'};
+  if (S.emailSettings.notifyOnApprove) {
+    const to = S.emailSettings.adminEmails.join(', ');
+    dispatchEmail(to, `[AssetHub] Request ${rid} Approved`,
+      `Request ID: ${rid}\nEmployee: ${r.empName} <${r.empEmail}>\nAsset: ${r.assetType} — ${r.model}\nActioned by: ${S.currentUser?.name||'Admin'} on ${fmtDate(today())}\nNote: ${comment||'—'}\n\nStatus: APPROVED`, true); // admin copy → W3F
+    if (S.emailSettings.notifyEmployeeOnAction) {
+      dispatchEmail(r.empEmail, `[AssetHub] Your Request ${rid} Has Been APPROVED`,
+        `Hi ${r.empName},\n\nGreat news! Your ${r.type} request (${rid}) for ${r.assetType} has been APPROVED.\n${comment?'Admin note: '+comment+'\n':''}\nPlease coordinate with the IT team for next steps.\n\nThank you,\n${S.emailSettings.fromName}`, false); // outgoing SMTP → employee
+    }
+  }
+  showToast('Request approved. Notifications sent to admin and employee.');
+}
+
+function doReject(rid, comment) {
+  const idx = S.requests.findIndex(r=>r.id===rid);
+  if (idx < 0) return;
+  const r = S.requests[idx];
+  S.requests[idx] = {...r, status:'Rejected', approvedBy:S.currentUser?.name||'Admin', approvedDate:today(), comments:comment||'Request rejected'};
+  if (S.emailSettings.notifyOnReject) {
+    const to = S.emailSettings.adminEmails.join(', ');
+    dispatchEmail(to, `[AssetHub] Request ${rid} Rejected`,
+      `Request ID: ${rid}\nEmployee: ${r.empName} <${r.empEmail}>\nAsset: ${r.assetType} — ${r.model}\nActioned by: ${S.currentUser?.name||'Admin'} on ${fmtDate(today())}\nReason: ${comment||'—'}\n\nStatus: REJECTED`, true); // admin copy → W3F
+    if (S.emailSettings.notifyEmployeeOnAction) {
+      dispatchEmail(r.empEmail, `[AssetHub] Your Request ${rid} Has Been REJECTED`,
+        `Hi ${r.empName},\n\nYour ${r.type} request (${rid}) for ${r.assetType} has been REJECTED.\n${comment?'Reason: '+comment+'\n':''}\nIf you have questions, please contact IT Helpdesk at ${S.emailSettings.adminEmails[0]}.\n\nThank you,\n${S.emailSettings.fromName}`, false); // outgoing SMTP → employee
+    }
+  }
+  showToast('Request rejected. Notifications sent to admin and employee.');
+}
+
+// ════════════════════════════════════════════════════════════
+// EVENT BINDING
+// ════════════════════════════════════════════════════════════
+function bindAll() {
+  // LOGIN
+  document.querySelectorAll('[data-role]').forEach(el=>el.addEventListener('click',()=>{S.loginRole=el.dataset.role;S.loginErr='';render()}));
+  const doLogin=$('do-login');
+  if(doLogin) doLogin.addEventListener('click',()=>{
+    const em=($('l-email')?.value||'').trim();
+    const pw=($('l-pass')?.value||'').trim();
+    const acc=S.adminAccounts.find(a=>a.email===em&&a.pass===pw);
+    if(!acc){S.loginErr='Invalid email or password. Please try again.';S.loginEmail=em;render();return;}
+    S.currentUser=acc;S.view='admin';S.page='dashboard';S.loginErr='';render();
+  });
+  // allow Enter key on login
+  ['l-email','l-pass'].forEach(id=>{
+    const el=$(id);
+    if(el) {
+      el.addEventListener('keydown',e=>{if(e.key==='Enter')$('do-login')?.click()});
+      el.addEventListener('input',e=>{if(id==='l-email')S.loginEmail=e.target.value;else S.loginPass=e.target.value});
+    }
+  });
+  const goPublic=$('go-public');
+  if(goPublic) goPublic.addEventListener('click',()=>{S.view='public';S.formData={};render()});
+
+  // PUBLIC PORTAL
+  const backLogin=$('back-to-login');
+  if(backLogin) backLogin.addEventListener('click',()=>{S.view='login';render()});
+  const pClear=$('p-clear');
+  if(pClear) pClear.addEventListener('click',()=>{S.formData={};render()});
+  const pSubmit=$('p-submit');
+  if(pSubmit) pSubmit.addEventListener('click',()=>{
+    const g=id=>$(id)?.value.trim()||'';
+    const empName=g('p-empName'),empEmail=g('p-empEmail'),type=g('p-type'),assetType=g('p-assetType'),reason=g('p-reason');
+    if(!empName||!empEmail||!type||!assetType||!reason){showToast('Please fill all required fields','error');return;}
+    const rid=genId('R');
+    const location=$('p-location')?.value||'Philippines';
+    const priority=$('p-priority')?.value||'Medium';
+    const model=g('p-model');
+    const manager=g('p-manager');
+    S.requests.push({id:rid,empName,empEmail,type,assetType,model:model||assetType,reason,priority,status:'Pending',date:today(),location,manager});
+    if(S.emailSettings.notifyOnNew){
+      const to=S.emailSettings.adminEmails.join(', ');
+      dispatchEmail(to,`[AssetHub] New ${type} Request — ${rid}`,
+        `From: ${empName} <${empEmail}>\nLocation: ${location}\nRequest ID: ${rid}\nType: ${type}\nAsset: ${assetType}${model?' — '+model:''}\nPriority: ${priority}\n${manager?'Manager: '+manager+'\n':''}\nJustification:\n${reason}\n\n---\nLogin to AssetHub Admin Portal to review and action this request.`);
+    }
+    showToast(`Request ${rid} submitted! IT team at ${S.emailSettings.adminEmails[0]} has been notified.`,'success', true);
+    S.formData={};render();
+  });
+
+  // ADMIN NAV
+  document.querySelectorAll('[data-nav]').forEach(el=>el.addEventListener('click',()=>{S.page=el.dataset.nav;render()}));
+  const logout=$('logout');
+  if(logout) logout.addEventListener('click',()=>{S.view='login';S.currentUser=null;S.page='dashboard';render()});
+  const openPublic=$('open-public-portal');
+  if(openPublic) openPublic.addEventListener('click',e=>{e.preventDefault();S.view='public';S.formData={};render()});
+
+  // CLOSE MODAL
+  document.querySelectorAll('[data-close-modal]').forEach(el=>el.addEventListener('click',()=>{
+    S.modal=null;S.editAsset=null;S.viewAsset=null;S.viewRequest=null;S.formData={};render();
+  }));
+  const ov=$('m-overlay');
+  if(ov) ov.addEventListener('click',e=>{if(e.target===ov){S.modal=null;S.editAsset=null;S.viewAsset=null;S.viewRequest=null;S.formData={};render();}});
+
+  // ASSETS
+  const asSearch=$('asset-search');
+  if(asSearch) asSearch.addEventListener('input',e=>{S.assetSearch=e.target.value;render()});
+  const asFilter=$('asset-filter');
+  if(asFilter) asFilter.addEventListener('change',e=>{S.assetFilter=e.target.value;render()});
+  const addAsset=$('add-asset-btn');
+  if(addAsset) addAsset.addEventListener('click',()=>{S.modal='asset';S.editAsset=null;S.formData={};render()});
+  document.querySelectorAll('[data-view-asset]').forEach(el=>el.addEventListener('click',()=>{
+    S.viewAsset=S.assets.find(a=>a.id===el.dataset.viewAsset);S.modal='viewAsset';render();
+  }));
+  document.querySelectorAll('[data-edit-asset]').forEach(el=>el.addEventListener('click',()=>{
+    const a=S.assets.find(x=>x.id===el.dataset.editAsset);
+    S.editAsset=a;S.formData={...a};S.modal='asset';render();
+  }));
+  document.querySelectorAll('[data-edit-from-view]').forEach(el=>el.addEventListener('click',()=>{
+    const a=S.assets.find(x=>x.id===el.dataset.editFromView);
+    S.viewAsset=null;S.editAsset=a;S.formData={...a};S.modal='asset';render();
+  }));
+
+  // ASSET FORM — live calculation preview
+  ['f-empName','f-empEmail','f-location','f-assetType','f-model','f-serial','f-purchaseDate','f-purchaseValue','f-warrantyYears','f-status'].forEach(id=>{
+    const el=$(id);
+    if(el) el.addEventListener('input',e=>{S.formData[id.replace('f-','')]=e.target.value;render()});
+  });
+  const saveAsset=$('save-asset');
+  if(saveAsset) saveAsset.addEventListener('click',()=>{
+    const fd=S.formData;
+    if(!fd.empName||!fd.empEmail||!fd.model||!fd.serial||!fd.purchaseDate||!fd.purchaseValue){showToast('Please fill all required fields','error');return;}
+    if(S.editAsset){
+      const idx=S.assets.findIndex(a=>a.id===S.editAsset.id);
+      S.assets[idx]={...S.assets[idx],...fd,purchaseValue:parseFloat(fd.purchaseValue),warrantyYears:parseInt(fd.warrantyYears)||3};
+      showToast('Asset updated successfully');
+    } else {
+      S.assets.push({id:genId('A'),empName:fd.empName,empEmail:fd.empEmail,location:fd.location||'Philippines',assetType:fd.assetType||'Macbook',model:fd.model,serial:fd.serial,purchaseDate:fd.purchaseDate,purchaseValue:parseFloat(fd.purchaseValue),warrantyYears:parseInt(fd.warrantyYears)||3,status:fd.status||'Active'});
+      showToast('Asset added successfully');
+    }
+    S.modal=null;S.editAsset=null;S.formData={};render();
+  });
+
+  // REQUESTS
+  document.querySelectorAll('[data-req-tab]').forEach(el=>el.addEventListener('click',()=>{S.reqTab=el.dataset.reqTab;render()}));
+  const reqFilter=$('req-filter');
+  if(reqFilter) reqFilter.addEventListener('change',e=>{S.reqFilter=e.target.value;render()});
+  document.querySelectorAll('[data-view-req]').forEach(el=>el.addEventListener('click',()=>{
+    S.viewRequest=S.requests.find(r=>r.id===el.dataset.viewReq);S.modal='viewReq';render();
+  }));
+  document.querySelectorAll('[data-quick-approve]').forEach(el=>el.addEventListener('click',()=>{
+    doApprove(el.dataset.quickApprove,'');S.modal=null;S.viewRequest=null;render();
+  }));
+  document.querySelectorAll('[data-quick-reject]').forEach(el=>el.addEventListener('click',()=>{
+    doReject(el.dataset.quickReject,'');S.modal=null;S.viewRequest=null;render();
+  }));
+  document.querySelectorAll('[data-modal-approve]').forEach(el=>el.addEventListener('click',()=>{
+    const c=$('modal-comment')?.value||'';doApprove(el.dataset.modalApprove,c);S.modal=null;S.viewRequest=null;render();
+  }));
+  document.querySelectorAll('[data-modal-reject]').forEach(el=>el.addEventListener('click',()=>{
+    const c=$('modal-comment')?.value||'';doReject(el.dataset.modalReject,c);S.modal=null;S.viewRequest=null;render();
+  }));
+
+  // SETTINGS
+  document.querySelectorAll('[data-toggle]').forEach(el=>el.addEventListener('click',()=>{
+    S.emailSettings[el.dataset.toggle]=!S.emailSettings[el.dataset.toggle];render();
+  }));
+  const saveSmtp=$('save-smtp');
+  if(saveSmtp) saveSmtp.addEventListener('click',()=>{
+    const g=id=>$(id)?.value||'';
+    S.emailSettings.smtpHost=g('s-smtpHost')||S.emailSettings.smtpHost;
+    S.emailSettings.smtpPort=g('s-smtpPort')||S.emailSettings.smtpPort;
+    S.emailSettings.smtpUser=g('s-smtpUser')||S.emailSettings.smtpUser;
+    const newPass=g('s-smtpPass');
+    if(newPass) S.emailSettings.smtpPass=newPass;
+    S.emailSettings.fromName=g('s-fromName')||S.emailSettings.fromName;
+    S.emailSettings.fromEmail=g('s-fromEmail')||S.emailSettings.fromEmail;
+    // Web3Forms incoming key
+    const w3fKey=g('s-w3fKey');
+    if(w3fKey) S.emailSettings.web3formsKey=w3fKey;
+    // smtpjs SecureToken (optional, for outgoing)
+    const sjsToken=g('s-smtpjsToken');
+    if(sjsToken) S.emailSettings.smtpjsToken=sjsToken;
+    // From name
+    const fromName=g('s-fromName');
+    if(fromName) S.emailSettings.fromName=fromName;
+    scheduleSave();
+    const msg = [];
+    if(w3fKey) msg.push('incoming → it@matchmove.com');
+    msg.push('outgoing SMTP active (smtp.js)');
+    showToast('✅ Email settings saved — ' + msg.join(' · '));
+  });
+  const testSmtp=$('test-smtp');
+  if(testSmtp) testSmtp.addEventListener('click',()=>{
+    const es=S.emailSettings;
+    dispatchEmail('it@matchmove.com','[AssetHub] Test Email — Configuration Check',
+      `This is a test email from AssetHub.\n\nSMTP Host: ${es.smtpHost}:${es.smtpPort}\nFrom: ${es.fromName} <${es.fromEmail}>\nSMTP User: ${es.smtpUser}\nDelivered to: it@matchmove.com\nEmailJS Service: ${es.emailjsServiceId}\n\nIf you received this email at it@matchmove.com, the full email flow is working correctly.`, true);
+    showToast('Test email dispatched to it@matchmove.com — check Email Logs');
+    S.page='emails';render();
+  });
+  const saveDep=$('save-dep');
+  if(saveDep) saveDep.addEventListener('click',()=>{
+    const rate=parseFloat($('s-depRate')?.value)||25;
+    const days=parseInt($('s-warAlert')?.value)||90;
+    S.emailSettings.depRate=Math.min(100,Math.max(1,rate));
+    S.emailSettings.warAlertDays=Math.min(365,Math.max(7,days));
+    showToast('Depreciation & warranty settings saved');
+    render();
+  });
+
+  // ADMIN EMAIL MANAGEMENT
+  const newEmailInput=$('new-admin-email');
+  if(newEmailInput) newEmailInput.addEventListener('input',e=>{S.newAdminEmail=e.target.value});
+  const addAdminEmail=$('add-admin-email');
+  if(addAdminEmail) addAdminEmail.addEventListener('click',()=>{
+    const em=($('new-admin-email')?.value||'').trim().toLowerCase();
+    if(!em||!em.includes('@')){showToast('Enter a valid email address','error');return;}
+    if(S.emailSettings.adminEmails.includes(em)){showToast('This email is already in the list','error');return;}
+    S.emailSettings.adminEmails.push(em);S.newAdminEmail='';showToast('Email added to notification recipients');render();
+  });
+  document.querySelectorAll('[data-remove-email]').forEach(el=>el.addEventListener('click',()=>{
+    if(S.emailSettings.adminEmails.length<=1){showToast('At least one recipient email is required','error');return;}
+    S.emailSettings.adminEmails=S.emailSettings.adminEmails.filter(e=>e!==el.dataset.removeEmail);
+    showToast('Email removed');render();
+  }));
+
+  // ADMIN ACCOUNTS
+  const addAdminBtn=$('add-admin-btn');
+  if(addAdminBtn) addAdminBtn.addEventListener('click',()=>{S.modal='addAdmin';S.formData={};render()});
+  const saveAdmin=$('save-admin');
+  if(saveAdmin) saveAdmin.addEventListener('click',()=>{
+    const name=($('na-name')?.value||'').trim();
+    const email=($('na-email')?.value||'').trim().toLowerCase();
+    const role=$('na-role')?.value||'IT Admin';
+    const pass=($('na-pass')?.value||'').trim();
+    if(!name||!email||!pass){showToast('Please fill all required fields','error');return;}
+    if(S.adminAccounts.find(a=>a.email===email)){showToast('An admin with this email already exists','error');return;}
+    S.adminAccounts.push({name,email,role,pass});
+    if(!S.emailSettings.adminEmails.includes(email)) S.emailSettings.adminEmails.push(email);
+    S.modal=null;S.formData={};
+    showToast(`Admin account for ${name} created. They can now log in.`);render();
+  });
+  document.querySelectorAll('[data-remove-admin]').forEach(el=>el.addEventListener('click',()=>{
+    if(S.adminAccounts.length<=1){showToast('Cannot remove the last admin account','error');return;}
+    const em=el.dataset.removeAdmin;
+    if(S.currentUser?.email===em){showToast('You cannot remove your own account','error');return;}
+    S.adminAccounts=S.adminAccounts.filter(a=>a.email!==em);
+    showToast('Admin account removed');render();
+  }));
+  ['na-name','na-email','na-role','na-pass'].forEach(id=>{
+    const el=$(id);
+    if(el) el.addEventListener('input',e=>{S.formData[id.replace('na-','')]=e.target.value});
+  });
+}
+
+// Initial boot — load from Drive, then render
+(async () => {
+  document.getElementById('root').innerHTML = `
+    <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);gap:16px">
+      <div style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px">
+        <div style="width:36px;height:36px;background:var(--blue);border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700">AH</div>
+        AssetHub
+      </div>
+      <div style="font-size:13px;color:var(--text3)">⏳ Loading data from Google Drive (it@matchmove.com)…</div>
+      <div style="width:180px;height:4px;background:var(--surface2);border-radius:2px;overflow:hidden">
+        <div style="width:50%;height:100%;background:var(--blue);border-radius:2px;animation:bar 1.2s ease-in-out infinite alternate"></div>
+      </div>
+    </div>
+    <style>@keyframes bar{from{margin-left:0}to{margin-left:50%}}</style>
+  `;
+  await loadFromDrive();
+  render();
+})();
+</script>
+</body>
+</html>
